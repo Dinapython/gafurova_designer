@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Портфолио графического дизайнера</title>
+
+  <style>
+    :root {
+      --blue: #0A63FF;
+      --blue-2: #2F80FF;
+      --blue-dark: #061A40;
+      --blue-soft: #EAF3FF;
+      --white: #FFFFFF;
+      --black: #111827;
+      --gray: #6B7280;
+      --line: #DCE8FF;
+      --card: #F7FAFF;
+      --shadow: 0 24px 60px rgba(6, 26, 64, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: var(--black);
+      background: var(--white);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top right, rgba(10, 99, 255, 0.24), transparent 35%),
+        radial-gradient(circle at 8% 80%, rgba(10, 99, 255, 0.12), transparent 28%),
+        linear-gradient(135deg, #ffffff 0%, #eef6ff 100%);
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header:before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border: 1px solid rgba(10, 99, 255, 0.12);
+      border-radius: 50%;
+      top: 120px;
+      right: -160px;
+    }
+
+    header:after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border: 1px solid rgba(10, 99, 255, 0.11);
+      border-radius: 50%;
+      bottom: 70px;
+      left: -90px;
+    }
+
+    .navbar {
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--blue);
+      letter-spacing: -0.5px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--blue-dark);
+    }
+
+    nav a {
+      transition: 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--blue);
+    }
+
+    .hero {
+      min-height: calc(100vh - 84px);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 48px;
+      padding: 60px 0 90px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge {
+      display: inline-flex;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.82);
+      border: 1px solid var(--line);
+      color: var(--blue);
+      font-weight: 900;
+      font-size: 14px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 30px rgba(10, 99, 255, 0.08);
+      backdrop-filter: blur(10px);
+      animation: fadeUp 0.7s ease both;
+    }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 82px);
+      line-height: 0.92;
+      letter-spacing: -4px;
+      color: var(--blue-dark);
+      margin-bottom: 26px;
+      animation: fadeUp 0.8s ease both;
+      animation-delay: 0.1s;
+    }
+
+    .hero-text p {
+      max-width: 650px;
+      font-size: 18px;
+      color: var(--gray);
+      margin-bottom: 34px;
+      animation: fadeUp 0.8s ease both;
+      animation-delay: 0.2s;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      animation: fadeUp 0.8s ease both;
+      animation-delay: 0.3s;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 24px;
+      border-radius: 16px;
+      font-weight: 900;
+      border: 2px solid var(--blue);
+      transition: 0.22s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--blue);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(10, 99, 255, 0.2);
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.78);
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      padding: 22px;
+      box-shadow: 0 30px 80px rgba(6, 26, 64, 0.13);
+      backdrop-filter: blur(12px);
+      animation: fadeLeft 0.9s ease both;
+      animation-delay: 0.2s;
+    }
+
+    .hero-preview {
+      min-height: 460px;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.18), transparent 25%),
+        radial-gradient(circle at 80% 15%, rgba(0,195,255,0.55), transparent 25%),
+        linear-gradient(135deg, #0A63FF, #061A40 72%);
+      color: var(--white);
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-preview:before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      top: -80px;
+      right: -70px;
+    }
+
+    .hero-preview:after {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border-radius: 38px;
+      border: 2px solid rgba(255,255,255,0.22);
+      bottom: 36px;
+      right: 36px;
+      transform: rotate(18deg);
+    }
+
+    .hero-preview strong {
+      position: relative;
+      z-index: 1;
+      font-size: 48px;
+      line-height: 0.95;
+      max-width: 360px;
+      letter-spacing: -2px;
+    }
+
+    .hero-preview span {
+      position: relative;
+      z-index: 1;
+      margin-top: 16px;
+      color: rgba(255,255,255,0.78);
+      max-width: 360px;
+    }
+
+    section {
+      padding: 92px 0;
+    }
+
+    .section-title {
+      max-width: 780px;
+      margin-bottom: 42px;
+    }
+
+    .section-title .mini {
+      color: var(--blue);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      font-size: 13px;
+    }
+
+    h2 {
+      font-size: clamp(34px, 4.2vw, 56px);
+      line-height: 1.02;
+      color: var(--blue-dark);
+      letter-spacing: -2px;
+      margin-top: 10px;
+    }
+
+    .section-title p {
+      color: var(--gray);
+      font-size: 17px;
+      margin-top: 16px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 26px;
+      min-height: 190px;
+      transition: 0.22s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      background: var(--white);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--blue);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 15px;
+      font-weight: 900;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      color: var(--blue-dark);
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: var(--gray);
+      font-size: 15px;
+    }
+
+    .portfolio {
+      background: var(--blue-soft);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: -18px 0 34px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.82);
+      color: var(--blue-dark);
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--blue);
+      color: var(--white);
+      border-color: var(--blue);
+      box-shadow: 0 12px 24px rgba(10, 99, 255, 0.18);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .work-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(6, 26, 64, 0.07);
+      transition: 0.22s ease;
+      cursor: pointer;
+      animation: scaleIn 0.35s ease both;
+    }
+
+    .work-card.hide {
+      display: none;
+    }
+
+    .work-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 24px 56px rgba(6, 26, 64, 0.12);
+    }
+
+    .work-image {
+      height: 285px;
+      background:
+        linear-gradient(135deg, rgba(10,99,255,0.14), rgba(255,255,255,0.95)),
+        repeating-linear-gradient(45deg, #f2f7ff 0, #f2f7ff 10px, #e4efff 10px, #e4efff 20px);
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue);
+      font-weight: 900;
+      text-align: center;
+      padding: 24px;
+      overflow: hidden;
+    }
+
+    .work-image:after {
+      content: "Открыть";
+      position: absolute;
+      z-index: 4;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(0.96);
+      background: rgba(255,255,255,0.92);
+      color: var(--blue);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: 900;
+      opacity: 0;
+      transition: 0.2s ease;
+      box-shadow: 0 16px 34px rgba(6, 26, 64, 0.16);
+    }
+
+    .work-card:hover .work-image:after {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .work-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: block;
+      transition: 0.3s ease;
+    }
+
+    .work-card:hover .work-image img {
+      transform: scale(1.04);
+      filter: brightness(0.82);
+    }
+
+    .work-image .placeholder {
+      position: relative;
+      z-index: 1;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .work-body {
+      padding: 22px;
+    }
+
+    .category {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      margin-bottom: 9px;
+    }
+
+    .work-body h3 {
+      color: var(--blue-dark);
+      font-size: 23px;
+      margin-bottom: 9px;
+    }
+
+    .work-body p {
+      color: var(--gray);
+      font-size: 15px;
+    }
+
+    .about-wrap {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .about-visual {
+      min-height: 390px;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255,255,255,0.18), transparent 28%),
+        linear-gradient(135deg, #061A40, #0A63FF);
+      border-radius: 36px;
+      padding: 36px;
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      box-shadow: 0 24px 60px rgba(6, 26, 64, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-visual:before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 40px;
+      border: 2px solid rgba(255,255,255,0.18);
+      top: 35px;
+      right: 35px;
+      transform: rotate(15deg);
+    }
+
+    .about-visual b,
+    .about-visual span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-visual b {
+      font-size: 54px;
+      line-height: 0.95;
+      letter-spacing: -2px;
+      margin-bottom: 14px;
+    }
+
+    .about-visual span {
+      color: rgba(255,255,255,0.76);
+    }
+
+    .about-text p {
+      color: var(--gray);
+      font-size: 18px;
+      margin-bottom: 18px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+    }
+
+    .stat b {
+      display: block;
+      color: var(--blue);
+      font-size: 34px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat span {
+      color: var(--gray);
+      font-size: 14px;
+    }
+
+    .contact {
+      background:
+        radial-gradient(circle at top right, rgba(10,99,255,0.3), transparent 35%),
+        var(--blue-dark);
+      color: var(--white);
+    }
+
+    .contact h2 {
+      color: var(--white);
+    }
+
+    .contact .section-title p {
+      color: rgba(255,255,255,0.72);
+    }
+
+    .contact-box {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 30px;
+      padding: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .contact-box b {
+      display: block;
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
+
+    .contact-box span {
+      color: rgba(255,255,255,0.7);
+    }
+
+    footer {
+      padding: 26px 0;
+      text-align: center;
+      color: var(--gray);
+      font-size: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 10, 26, 0.82);
+      backdrop-filter: blur(10px);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      width: min(1080px, 100%);
+      max-height: 92vh;
+      background: var(--white);
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 30px 100px rgba(0,0,0,0.38);
+      animation: modalIn 0.25s ease both;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+    }
+
+    .modal-image {
+      min-height: 520px;
+      background:
+        linear-gradient(135deg, rgba(10,99,255,0.16), rgba(255,255,255,0.95)),
+        repeating-linear-gradient(45deg, #f2f7ff 0, #f2f7ff 10px, #e4efff 10px, #e4efff 20px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      color: var(--blue);
+      font-weight: 900;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .modal-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      position: absolute;
+      inset: 0;
+      background: #f7faff;
+      display: block;
+    }
+
+    .modal-info {
+      padding: 34px;
+      position: relative;
+      overflow-y: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--blue-dark);
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--blue);
+      color: var(--white);
+      border-color: var(--blue);
+    }
+
+    .modal-category {
+      color: var(--blue);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      padding-right: 48px;
+    }
+
+    .modal-title {
+      color: var(--blue-dark);
+      font-size: 38px;
+      line-height: 1;
+      letter-spacing: -1.4px;
+      margin-bottom: 16px;
+      padding-right: 48px;
+    }
+
+    .modal-desc {
+      color: var(--gray);
+      font-size: 17px;
+      margin-bottom: 24px;
+    }
+
+    .modal-file {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      color: var(--blue-dark);
+      font-weight: 800;
+      word-break: break-all;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeLeft {
+      from {
+        opacity: 0;
+        transform: translateX(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.97);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: scale(0.96) translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @media (max-width: 1000px) {
+      .hero,
+      .about-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid,
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      header {
+        min-height: auto;
+      }
+
+      .modal-content {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+      }
+
+      .modal-image {
+        min-height: 420px;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .navbar {
+        height: auto;
+        padding: 22px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      nav {
+        gap: 12px;
+      }
+
+      .hero {
+        padding: 42px 0 70px;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      .services-grid,
+      .portfolio-grid,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .work-image {
+        height: 245px;
+      }
+
+      section {
+        padding: 66px 0;
+      }
+
+      .hero-preview {
+        min-height: 360px;
+      }
+
+      .hero-preview strong {
+        font-size: 38px;
+      }
+
+      .modal {
+        padding: 14px;
+      }
+
+      .modal-content {
+        border-radius: 22px;
+      }
+
+      .modal-image {
+        min-height: 300px;
+      }
+
+      .modal-info {
+        padding: 24px;
+      }
+
+      .modal-title {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header id="home">
+    <div class="container">
+      <div class="navbar">
+        <div class="logo">DESIGN PORTFOLIO</div>
+        <nav>
+          <a href="#home">Главная</a>
+          <a href="#services">Услуги</a>
+          <a href="#portfolio">Работы</a>
+          <a href="#about">Обо мне</a>
+          <a href="#contact">Контакты</a>
+        </nav>
+      </div>
+
+      <div class="hero">
+        <div class="hero-text">
+          <div class="badge">Графический дизайн • Брендинг • Реклама</div>
+          <h1>Портфолио графического дизайнера</h1>
+          <p>
+            Дизайн для бизнеса, банков, кафе, учебных центров, наружной рекламы,
+            социальных сетей и печатной продукции. Здесь собраны логотипы, баннеры,
+            меню, сертификаты, вывески, буклеты и рекламные макеты.
+          </p>
+          <div class="buttons">
+            <a class="btn btn-primary" href="#portfolio">Смотреть работы</a>
+            <a class="btn btn-secondary" href="#contact">Связаться</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-preview">
+            <strong>Clean Visual Design</strong>
+            <span>Современное портфолио в бело-синем стиле с акцентом на реальные проекты</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-title">
+        <div class="mini">Услуги</div>
+        <h2>Основные направления дизайна</h2>
+        <p>
+          Работа включает разработку визуальных материалов для рекламы, брендинга,
+          полиграфии и digital-площадок.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">01</div>
+          <h3>Логотипы</h3>
+          <p>Создание фирменных знаков, подбор формы, цвета и визуального характера бренда.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">02</div>
+          <h3>Баннеры</h3>
+          <p>Рекламные баннеры для печати, наружной рекламы, социальных сетей и бизнеса.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">03</div>
+          <h3>Меню</h3>
+          <p>Дизайн меню для кафе, ресторанов, бургерных и food-проектов.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">04</div>
+          <h3>Полиграфия</h3>
+          <p>Сертификаты, буклеты, этикетки, roll-up, вывески и рекламные материалы.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="portfolio" id="portfolio">
+    <div class="container">
+      <div class="section-title">
+        <div class="mini">Портфолио</div>
+        <h2>Работы из переписки</h2>
+        <p>
+          Используйте фильтры, чтобы быстро посмотреть нужную категорию. При клике
+          на работу откроется увеличенный просмотр.
+        </p>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">Все</button>
+        <button class="filter-btn" data-filter="logo">Логотипы</button>
+        <button class="filter-btn" data-filter="banner">Баннеры</button>
+        <button class="filter-btn" data-filter="signboard">Вывески</button>
+        <button class="filter-btn" data-filter="print">Полиграфия</button>
+        <button class="filter-btn" data-filter="menu">Меню</button>
+        <button class="filter-btn" data-filter="education">Образование</button>
+      </div>
+
+      <div class="portfolio-grid">
+
+        <article class="work-card" data-category="banner print" data-title="Hamkorbank" data-type="Roll-up / Bank" data-desc="Рекламный roll-up для банковского проекта." data-img="images/hamkorbank-rollup.jpg">
+          <div class="work-image">
+            <img src="images/hamkorbank-rollup.jpg" alt="Hamkorbank roll-up" onerror="this.style.display='none'">
+            <div class="placeholder">hamkorbank-rollup.jpg</div>
+          </div>
+          <div class="work-body">
+            <div class="category">Roll-up / Bank</div>
+            <h3>Hamkorbank</h3>
+            <p>Рекламный roll-up для банковского проекта.</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="banner" data-title="Kapitalbank" data-type="Banner / Bank" data-desc="Рекламный баннер для финансового направления." data-img="images/kapitalbank-banner.jpg">
+          <div class="work-image">
+            <img src="images/kapitalbank-banner.jpg" alt="Kapitalbank banner" onerror="this.style.display='none'">
+            <div class="placeholder">kapitalbank-banner.jpg</div>
+          </div>
+          <div class="work-body">
+            <div class="category">Banner / Bank</div>
+            <h3>Kapitalbank</h3>
+            <p>Рекламный баннер для финансового направления.</p>
+          </div>
+        </article>
+
+        <art
